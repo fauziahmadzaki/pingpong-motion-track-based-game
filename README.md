@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# 🏓 Air Pong - Hand Tracking 3D Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Air Pong adalah sebuah game Pong 3D interaktif yang dikendalikan sepenuhnya menggunakan gerakan tangan (Hand Tracking) berkat integrasi perangkat keras **Leap Motion Controller**.
 
-Currently, two official plugins are available:
+Dibuat oleh **Fauzi Ahmad Zaki**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Fitur Utama
 
-## React Compiler
+- **Hand Tracking Real-time**: Menggunakan sensor Ultraleap (Leap Motion) untuk mendeteksi posisi telapak tangan dan menggerakkan paddle di dalam game secara instan.
+- **Physics 3D yang Dinamis**: Dibangun di atas library `@react-three/rapier`, memastikan interaksi fisika (pantulan bola, batas lapangan) terasa realistis dan seru.
+- **Visual Sci-Fi Neon**: Tampilan game didesain dengan estetika dark mode dan efek *neon bloom* menggunakan `@react-three/postprocessing`.
+- **Dua Mode Permainan**:
+  - 🎮 **Main Bebas**: Mode santai tanpa batas skor. Mainkan sepuasnya untuk melatih koordinasi tangan Anda.
+  - 🏆 **Main Dengan Aturan**: Mode kompetitif melawan AI sederhana. Siapa yang mencapai 21 poin pertama akan keluar sebagai pemenang!
+- **Zero-Latency Connection**: Menggunakan *Server-Sent Events* (SSE) untuk streaming data dari sensor (via Python backend) langsung ke browser tanpa jeda yang berarti.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Teknologi yang Digunakan
 
-## Expanding the ESLint configuration
+**Frontend (Client)**:
+- [React](https://reactjs.org/) & [TypeScript](https://www.typescriptlang.org/) (via [Vite](https://vitejs.dev/))
+- [Three.js](https://threejs.org/) & [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber/) (3D Rendering)
+- [@react-three/rapier](https://github.com/pmndrs/react-three-rapier) (Physics Engine)
+- [Zustand](https://github.com/pmndrs/zustand) (State Management)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Backend (Leap Motion Server)**:
+- Python
+- Flask
+- Ultraleap SDK (leapc-python-api)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Cara Menjalankan Project
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Untuk memainkan game ini, Anda membutuhkan perangkat **Leap Motion Controller** yang sudah terhubung ke komputer.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Jalankan Backend Python
+Pastikan Anda berada di direktori root project python (satu level di atas folder ini) dan jalankan servernya:
+```bash
+python server.py
+```
+*(Server akan berjalan di `http://localhost:5000` dan mulai melakukan streaming data sensor).*
+
+### 2. Jalankan Frontend React
+Buka terminal baru, masuk ke direktori `air-pong-client` ini, install dependensi (jika belum), dan jalankan development server:
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Mulai Bermain!
+Buka browser dan akses alamat yang diberikan oleh Vite (biasanya `http://localhost:5173`).
+Pilih mode permainan di Landing Page, letakkan tangan Anda di atas sensor Leap Motion, dan selamat bertanding!
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+*Game ini dikembangkan sebagai eksplorasi interaksi spasial 3D menggunakan teknologi hand tracking di web browser.*
